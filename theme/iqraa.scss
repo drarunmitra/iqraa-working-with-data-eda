@@ -1,0 +1,138 @@
+/*-- scss:defaults --*/
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap');
+
+// Macaron brand palette (Slidecraft colour-map pattern)
+$colors: (
+  "cream":        #FCFBF8,
+  "ink":          #34323A,
+  "muted":        #8C8794,
+  "accent":       #7B6CA8,
+  "lavender":     #C9B6E4,
+  "mint":         #A8DEC8,
+  "peach":        #F6C9A0,
+  "sky":          #A9CCE3,
+  "lavender-t":   #F1ECF9,
+  "mint-t":       #E9F6EF,
+  "peach-t":      #FCF0E2,
+  "sky-t":        #E8F1F8
+);
+@function c($name) { @return map-get($colors, $name); }
+
+// reveal.js core variables
+$body-bg:                          c("cream");
+$body-color:                       c("ink");
+$link-color:                       c("accent");
+$selection-bg:                     c("lavender");
+$presentation-heading-color:       c("ink");
+$presentation-heading-font:        'Poppins', sans-serif;
+$presentation-heading-font-weight: 700;
+$font-family-sans-serif:           'Poppins', sans-serif;
+$font-family-monospace:            'JetBrains Mono', monospace;
+$presentation-font-size-root:      36px;
+$code-block-font-size:             0.72em;
+
+/*-- scss:rules --*/
+/* ---------- utility colour classes ---------- */
+@each $name, $color in $colors {
+  .text-#{$name} { color: $color !important; }
+  .bg-#{$name}   { background-color: $color !important; }
+}
+
+/* ---------- title slide ---------- */
+#title-slide .title    { font-size: 2.4em; font-weight: 800; color: c("ink"); line-height: 1.02; }
+#title-slide .subtitle { color: c("muted"); font-weight: 500; }
+#title-slide .author,
+#title-slide .quarto-title-authors {
+  color: c("ink"); font-family: $font-family-monospace; font-size: 0.55em; letter-spacing: 0.04em;
+}
+#title-slide::after {
+  content: ""; position: absolute; right: 6%; bottom: 12%; width: 140px; height: 26px;
+  background-image:
+    radial-gradient(circle, c("lavender") 12px, transparent 13px),
+    radial-gradient(circle, c("mint")     12px, transparent 13px),
+    radial-gradient(circle, c("peach")    12px, transparent 13px),
+    radial-gradient(circle, c("sky")      12px, transparent 13px);
+  background-size: 26px 26px;
+  background-position: 0 0, 38px 0, 76px 0, 114px 0;
+  background-repeat: no-repeat;
+}
+
+/* ---------- section divider ---------- */
+.section-divider {
+  &:is(.slide-background) { background: linear-gradient(135deg, c("lavender-t"), c("sky-t")); }
+}
+.reveal .sd-number {
+  display: block; font-size: 3.4em; font-weight: 800; line-height: 0.9;
+  color: #fff; -webkit-text-stroke: 2px c("accent");
+}
+
+/* ---------- big idea (dark) ---------- */
+.big-idea { &:is(.slide-background) { background: c("ink"); } }
+.reveal section.big-idea, .reveal section.big-idea h1,
+.reveal section.big-idea h2, .reveal section.big-idea p { color: #fff; }
+.reveal section.big-idea .accent { color: c("peach"); }
+
+/* ---------- closing ---------- */
+.closing { &:is(.slide-background) { background: linear-gradient(135deg, c("mint-t"), c("lavender-t")); } }
+
+/* ---------- bullets ---------- */
+.reveal .slides section ul { list-style: none; margin-left: 0; }
+.reveal .slides section ul li { position: relative; padding-left: 1.2em; }
+.reveal .slides section ul li::before {
+  content: ""; position: absolute; left: 0; top: 0.55em;
+  width: 0.5em; height: 0.5em; border-radius: 3px; background: c("accent");
+}
+.reveal strong { color: c("accent"); }
+
+/* ---------- callouts ---------- */
+.reveal .callout { border-radius: 12px; border-left-width: 6px; }
+.reveal .callout.callout-note      { background: c("sky-t");      border-left-color: c("sky"); }
+.reveal .callout.callout-note .callout-title       { color: #3E6E94; }
+.reveal .callout.callout-tip       { background: c("mint-t");     border-left-color: c("mint"); }
+.reveal .callout.callout-tip .callout-title        { color: #3F8A6B; }
+.reveal .callout.callout-warning   { background: c("peach-t");    border-left-color: c("peach"); }
+.reveal .callout.callout-warning .callout-title    { color: #C2803A; }
+.reveal .callout.callout-important { background: c("lavender-t"); border-left-color: c("lavender"); }
+.reveal .callout.callout-important .callout-title  { color: c("accent"); }
+
+/* ---------- tables ---------- */
+.reveal table { border-collapse: collapse; }
+.reveal table thead th {
+  border-bottom: 2px solid c("accent"); color: c("accent");
+  text-transform: uppercase; font-size: 0.62em; letter-spacing: 0.05em;
+}
+.reveal table td { border-bottom: 1px solid #eee; }
+.reveal table tbody tr:hover td { background: c("lavender-t"); }
+
+/* ---------- progress bar ---------- */
+.reveal .progress { color: c("lavender"); }
+.reveal .progress span { background: c("lavender"); }
+
+/* ---------- codewindow: dark default + light (Xcode) override ---------- */
+.reveal .codewindow { border-radius: 11px; box-shadow: 0 16px 34px rgba(0,0,0,.40); }
+.reveal .codewindow.light { background: #fff; box-shadow: 0 12px 28px rgba(52,40,70,.12); }
+.reveal .codewindow.light pre,
+.reveal .codewindow.light code { background: #fff; color: #1F1F24; }
+.reveal .codewindow.light code span.co { color: #007400 !important; font-style: italic; }
+.reveal .codewindow.light code span.kw,
+.reveal .codewindow.light code span.cf { color: #AA0D91 !important; }
+.reveal .codewindow.light code span.fu { color: #5C2699 !important; }
+.reveal .codewindow.light code span.st,
+.reveal .codewindow.light code span.ch { color: #C41A16 !important; }
+.reveal .codewindow.light code span.dv,
+.reveal .codewindow.light code span.fl,
+.reveal .codewindow.light code span.bn { color: #1C00CF !important; }
+.reveal .codewindow.light code span.op,
+.reveal .codewindow.light code span.sc { color: #1F1F24 !important; }
+
+/* ---------- fragments: cycling pastels ---------- */
+$pastel-cycle: (c("lavender"), c("mint"), c("peach"), c("sky"));
+@for $i from 1 through length($pastel-cycle) {
+  $col: nth($pastel-cycle, $i);
+  .reveal .slides section .fragment.hl-#{$i} {
+    opacity: unset; visibility: unset;
+    &.visible          { background-color: rgba($col, 0.35); border-radius: 4px; }
+    &.current-fragment { background-color: $col;             border-radius: 4px; }
+  }
+}
