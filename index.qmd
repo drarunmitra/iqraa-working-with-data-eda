@@ -674,7 +674,11 @@ While the `filter()` function allows you to return only certain rows matching a 
 ## More Resources for `dplyr` {.smaller}
 
 
-- Check out the [Data Wrangling Cheatsheet](https://rstudio.com/wp-content/uploads/2015/02/data-wrangling-cheatsheet.pdf) that covers dplyr and tidyr functions.
+- The [Data Transformation cheatsheet](https://opensource.posit.co/resources/cheatsheets/data-transformation/) summarises the `dplyr` verbs on a single page.
+
+- The [RStudio IDE cheatsheet](https://opensource.posit.co/resources/cheatsheets/rstudio-ide/) is a handy reference for the editor itself.
+
+- [Posit Recipes](https://posit.cloud/learn/recipes) offers copy-paste solutions to common data-wrangling tasks.
 
 - Review the [Tibbles](https://r4ds.had.co.nz/tibbles.html) chapter of the excellent, free [**_R for Data Science_ book**](http://r4ds.had.co.nz).
 
